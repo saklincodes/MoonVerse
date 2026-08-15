@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Moonverse</title>
     <style>
         body {
@@ -54,6 +54,7 @@
             position: absolute;
             bottom: 40px;
             left: 40px;
+            max-width: min(600px, calc(100vw - 80px));
             color: rgba(255, 255, 255, 0.8);
             font-family: 'Inter', system-ui, sans-serif;
             pointer-events: none;
@@ -65,8 +66,8 @@
         h1 {
             margin: 0;
             font-weight: 400;
-            font-size: 32px;
-            letter-spacing: 6px;
+            font-size: clamp(24px, 4.5vw, 32px);
+            letter-spacing: clamp(3px, 0.5vw, 6px);
             text-transform: uppercase;
             color: #fff;
             text-shadow: 0 0 20px rgba(200, 220, 255, 0.6);
@@ -74,11 +75,31 @@
 
         p {
             margin: 12px 0 0 0;
-            font-size: 13px;
+            font-size: clamp(11px, 2.6vw, 13px);
             font-weight: 300;
-            letter-spacing: 2px;
+            letter-spacing: clamp(1.5px, 0.3vw, 2px);
             color: rgba(200, 220, 255, 0.7);
             text-transform: uppercase;
+        }
+
+        @media (max-width: 640px) {
+            #ui {
+                bottom: max(30px, env(safe-area-inset-bottom));
+                left: 50%;
+                transform: translateX(-50%);
+                width: min(92vw, 400px);
+                text-align: center;
+            }
+
+            h1 {
+                font-size: 26px;
+                letter-spacing: 3px;
+            }
+
+            p {
+                font-size: 11px;
+                letter-spacing: 1.5px;
+            }
         }
 
         #vignette {
@@ -103,10 +124,10 @@
     <div id="vignette"></div>
 
     <div id="ui">
-        <h1>Will you marry me?</h1>
-        <p>Under the moonlight, forever</p>
-        <p>With you, every moment is magical</p>
-        <p>Say yes and make me the happiest</p>
+        <h1>Even the moon envies your glow</h1>
+        <p>The moon lights up the night, but you light up my world</p>
+        <p>In a sky full of stars, you shine the brightest</p>
+        <p>You are my universe, my forever, my everything</p>
     </div>
 
     <script type="importmap">
@@ -138,7 +159,8 @@
             const container = document.body;
 
             renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth < 768;
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
             renderer.setSize(window.innerWidth, window.innerHeight);
             renderer.toneMapping = THREE.ACESFilmicToneMapping;
             renderer.toneMappingExposure = 1.0;
